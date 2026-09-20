@@ -30,7 +30,8 @@ hr {
 	margin-bottom: 30px;
 }
 
-button, select {
+button,
+select {
 	text-transform: none;
 }
 
@@ -38,27 +39,35 @@ legend {
 	padding: 0;
 }
 
-ol, ul, menu {
+ol,
+ul,
+menu {
 	list-style: none;
 	margin: 0;
 	padding: 0;
 }
 
-img, video {
+img,
+video {
 	max-width: 100%;
 	height: auto;
 }
 
-code, kbd, samp, pre {
+code,
+kbd,
+samp,
+pre {
 	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
 		"Liberation Mono", "Courier New", monospace;
 	/* 1 */
 	font-size: 1em;
 	color: #6194bf;
 }
+
 div pre {
 	color: #34648c;
 }
+
 /*
 Add the correct font size in all browsers.
 */
@@ -70,7 +79,7 @@ small {
 header {
 	position: fixed;
 	width: 100%;
-	background-color: #40b6b7;
+	background-color: #0A1B3D;
 }
 
 /* https://polypane.app/blog/the-perfect-responsive-menu */
@@ -83,9 +92,14 @@ header nav {
 	flex-wrap: wrap;
 	justify-content: space-between;
 	align-items: center;
+	background-image: url(../images/logos/DYNAMIXSAI_Logo_weiss.png);
+	background-repeat: no-repeat;
+	background-position: 0px 15px;
+	background-size: 245px;
 }
+
 header nav a {
-	color: #fff;
+	color: #7FE0FF;
 }
 
 header nav .nav-title {
@@ -96,6 +110,10 @@ header nav .nav-title {
 	margin-left: 10px;
 }
 
+header nav .nav-title a {
+	color: transparent;
+}
+
 header nav .nav-menu {
 	align-items: center;
 	display: flex;
@@ -104,7 +122,7 @@ header nav .nav-menu {
 	width: 100%;
 }
 
-header nav  .nav-github {
+header nav .nav-github {
 	order: 2;
 }
 
@@ -144,18 +162,21 @@ header nav .menu-button svg {
 }
 
 /* Menu on large displays */
-@media ( min-width : 1024px) {
+@media (min-width : 1024px) {
 	nav button {
 		display: none;
 	}
+
 	header nav .nav-menu {
 		flex-wrap: nowrap;
 		width: auto;
 		order: 2;
 	}
+
 	header nav .nav-menu ul {
 		display: flex;
 	}
+
 	header nav .nav-menu ul li {
 		padding: 0 20px;
 		font-size: 1rem;
@@ -163,10 +184,12 @@ header nav .menu-button svg {
 		margin-left: 0;
 		border-bottom: none;
 	}
+
 	header nav .nav-menu ul li:hover {
 		background: transparent;
 	}
-	header nav   .nav-github {
+
+	header nav .nav-github {
 		order: 3;
 	}
 }
@@ -262,25 +285,30 @@ footer h3 {
 	font-size: 0.7em;
 }
 
-@media ( max-width : 768px) {
+@media (max-width : 768px) {
 	section {
 		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 		grid-column-gap: inherit;
 	}
+
 	footer section div {
-	grid-column-start: span 1;
+		grid-column-start: span 1;
 	}
+
 	section .image-gallery-item {
 		grid-column-start: 1;
 		text-align: center;
 	}
+
 	section .image-gallery-item img {
 		max-height: 40px;
 	}
+
 	section h1.lead {
-    	font-size: 2.75rem;
+		font-size: 2.75rem;
 	}
+
 	section .button {
-    	font-size: 1.1em;    
+		font-size: 1.1em;
 	}
 }

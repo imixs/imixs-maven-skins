@@ -1,4 +1,4 @@
-# Dynamixs.AI - Maven Skin
+# DYNAMIXS.AI - Maven Skin
 
 This project provides a custom [maven-site skin](https://maven.apache.org/plugins/maven-site-plugin/) used by the project [Dynamixs-AI](github.com/dynamixs-ai/dynamixs-partner-template). You can use and customize this Maven skin for your own project.
 

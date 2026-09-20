@@ -332,7 +332,7 @@
 				<a href="$relativePath/index.html"> 
 					<span
 					class="self-center text-xl font-semibold whitespace-nowrap dark:text-white"
-					style="color: #fff;">Dynamixs.AI</span>
+					style="color: transparent;">DYNAMIXS.AI</span>
 				</a>
 			</div>
 			
