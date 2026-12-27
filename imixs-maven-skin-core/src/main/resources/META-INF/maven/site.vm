@@ -328,7 +328,14 @@
 				<div id="imixs-servicenav">
 					<ul>
 						<li style="font-weight: bold;"><a href="http://www.imixs.org"><span
-								class="typcn typcn-home-outline"></span><span class="nav-label">Home</span></a></li>
+								class="typcn typcn-home-outline"></span><span class="nav-label">Imixs Workflow</span></a><span
+								class="doc-switcher" tabindex="0" title="Switch documentation"><span
+								class="typcn typcn-arrow-sorted-down"></span>
+								<ul class="doc-switcher-menu">
+									<li class="current"><a href="https://www.imixs.org/doc">Imixs-Workflow</a></li>
+									<li><a href="https://doc.office-workflow.com/overview.html">Imixs-Office-Workflow</a></li>
+									<li><a href="https://ai.imixs.org">Imixs-AI</a></li>
+								</ul></span></li>
 						<li><a href="/doc/index.html"><span
 								class="typcn typcn-mortar-board"></span><span class="nav-label">Documentation</span></a></li>
 						<li><a href="https://www.imixs.org/sub_community.html"><span class="typcn typcn-group"></span><span class="nav-label">Community</span></a></li>

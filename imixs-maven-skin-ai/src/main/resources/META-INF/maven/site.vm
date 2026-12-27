@@ -45,9 +45,13 @@
     #set ( $counter = $counter + 1 )
     #set ( $currentItemHref = $PathTool.calculateLink( $item.href, $relativePath ) )
     #set ( $currentItemHref = $currentItemHref.replaceAll( "\\", "/" ) )
-    #link( $currentItemHref $item.name )
+    #if ( $project.name == $item.name || $item.href == "index.html" )
+      <span class="selected"><img src="$relativePath/images/arrow.gif" style="padding-right: 5px;">$item.name</span>
+ 	#else
+      #link( $currentItemHref $item.name )
+ 	#end
     #if ( $links.size() > $counter )
-      |
+      &nbsp;
     #end
   #end
 #end
@@ -116,7 +120,7 @@
       #end
     #end
     #if ( $alignedFileName == $currentItemHref )
-      <strong>$item.name</strong>
+      <div class="selected">$item.name</div>
     #else
       #link( $currentItemHref $item.name )
     #end
@@ -211,7 +215,7 @@
         #end
       </div>
     #elseif ( $datePosition.equalsIgnoreCase("left") )
-      <div class="xleft">
+      <div class="xright">
         $i18n.getString( "site-renderer", $locale, "template.lastpublished" ): $dateToday
         #if ( $versionPosition.equalsIgnoreCase( $position ) )
           &nbsp;| $i18n.getString( "site-renderer", $locale, "template.version" ): ${project.version}
@@ -290,66 +294,157 @@
   <head>
     <title>$title</title>
     <style type="text/css" media="all">
-      @import url("$relativePath/css/maven-base.css");
-      @import url("$relativePath/css/maven-theme.css");
-      @import url("$relativePath/css/site.css");
+		@import url("$relativePath/css/imixs-basic.css");
+		@import url("$relativePath/css/imixs-layout.css");
+		@import url("$relativePath/css/imixs.css");
+		@import url("$relativePath/css/font/open_sans.css");
+		@import url("$relativePath/css/font/typicons.min.css");
+    @import url("$relativePath/highlight/androidstudio.min.css");
     </style>
-    <link rel="stylesheet" href="$relativePath/css/print.css" type="text/css" media="print" />
+    <script src="${relativePath}/highlight/highlight.min.js"></script>
+    <script src="${relativePath}/highlight/languages/bash.min.js"></script>
+    <script src="${relativePath}/highlight/languages/css.min.js"></script>
+    <script src="${relativePath}/highlight/languages/javascript.min.js"></script>
+    <script src="${relativePath}/highlight/languages/java.min.js"></script>
+    <script src="${relativePath}/highlight/languages/json.min.js"></script>
+    <script src="${relativePath}/highlight/languages/xml.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <link rel="stylesheet" href="${relativePath}/css/print.css" type="text/css" media="print" />
     #foreach( $author in $authors )
       <meta name="author" content="$author" />
     #end
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
     <meta http-equiv="Content-Type" content="text/html; charset=${outputEncoding}" />
-    #if ( $decoration.body.head )
-      #foreach( $item in $decoration.body.head.getChildren() )
-        ## Workaround for DOXIA-150 due to a non-desired behaviour in p-u
-        ## @see org.codehaus.plexus.util.xml.Xpp3Dom#toString()
-        ## @see org.codehaus.plexus.util.xml.Xpp3Dom#toUnescapedString()
-        #set ( $documentHeader = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" )
-        #set ( $documentHeader = $documentHeader.replaceAll( "\\", "" ) )
-        #if ( $item.name == "script" )
-          $StringUtils.replace( $item.toUnescapedString(), $documentHeader, "" )
-        #else
-          $StringUtils.replace( $item.toString(), $documentHeader, "" )
-        #end
-      #end
-    #end
+    <link rel="icon" href="$relativePath/favicon.png" type="image/png" />
+    <!-- github integration -->
+	  <script async defer src="https://buttons.github.io/buttons.js"></script>
   </head>
-  <body class="composite">
-    <div id="banner">
-      #banner( $decoration.bannerLeft "bannerLeft" )
-      #banner( $decoration.bannerRight "bannerRight" )
-      <div class="clear">
-        <hr/>
-      </div>
-    </div>
-    <div id="breadcrumbs">
-      #publishDate( "left" $decoration.publishDate $decoration.version )
-      <div class="xright">#links( $decoration.body.links )#publishDate( "right" $decoration.publishDate $decoration.version )</div>
-      <div class="clear">
-        <hr/>
-      </div>
-    </div>
-    <div id="leftColumn">
-      <div id="navcolumn">
-       #publishDate( "navigation-top" $decoration.publishDate $decoration.version )
-       #mainMenu( $decoration.body.menus )
-       #poweredByLogo( $decoration.poweredBy )
-       #publishDate( "navigation-bottom" $decoration.publishDate $decoration.version )
-      </div>
-    </div>
-    <div id="bodyColumn">
-      <div id="contentBox">
-        $bodyContent
-      </div>
-    </div>
-    <div class="clear">
-      <hr/>
-    </div>
-    <div id="footer">
-      <div class="xright">&#169;#copyright()#publishDate( "bottom" $decoration.publishDate $decoration.version ) - <a href="http://maven.apache.org/privacy-policy.html">Privacy Policy</a></div>
-      <div class="clear">
-        <hr/>
-      </div>
-    </div>
+  <body>
+   
+  	<div id="container">
+		<div id="header">
+			<div class="row">
+
+				<div id="imixs-servicenav">
+					<ul>
+						<li style="font-weight: bold;"><a href="http://www.imixs.org"><span
+								class="typcn typcn-home-outline"></span><span class="nav-label">Imixs AI</span></a><span
+								class="doc-switcher" tabindex="0" title="Switch documentation"><span
+								class="typcn typcn-arrow-sorted-down"></span>
+								<ul class="doc-switcher-menu">
+									<li><a href="https://www.imixs.org/doc">Imixs-Workflow</a></li>
+									<li><a href="https://doc.office-workflow.com/overview.html">Imixs-Office-Workflow</a></li>
+									<li class="current"><a href="https://ai.imixs.org">Imixs-AI</a></li>
+								</ul></span></li>
+						<li><a href="/doc/index.html"><span
+								class="typcn typcn-mortar-board"></span><span class="nav-label">Documentation</span></a></li>
+						<li><a href="https://www.imixs.org/sub_community.html"><span class="typcn typcn-group"></span><span class="nav-label">Community</span></a></li>
+						<li><a href="http://blog.imixs.org" target="_blank"><span
+								class="typcn typcn-rss"></span><span class="nav-label">News</span></a></li>
+						<li><a href="http://www.imixs.com" target="_blank"><span
+								class="typcn typcn-mail"></span><span class="nav-label">Support</span></a></li>
+					</ul>
+					
+					<div class="github-bar" >
+					
+						<a class="github-button" href="https://github.com/imixs/imixs-workflow" data-size="large" data-show-count="true" aria-label="Star imixs/imixs-workflow on GitHub"></a>
+	
+						<a class="github-button" href="https://github.com/imixs/imixs-workflow/discussions"
+	 						data-color-scheme="no-preference: light;"
+	  						data-icon="octicon-comment-discussion" data-size="large" aria-label="Discuss imixs/imixs-workflow on GitHub">Discuss</a>
+	  						
+						<a class="github-button" href="https://github.com/imixs/imixs-workflow/issues" data-icon="octicon-issue-opened" data-size="large" data-show-count="true" aria-label="Issue imixs/imixs-workflow on GitHub">Issue</a>
+		
+					</div>
+				</div>
+
+   				
+   				<div id="imixs-header">
+					<div id="imixs-logo"></div>
+					<div id="imixs-branding">
+						<h1 class="imixs-brandingtext1">Imixs AI <span class="imixs-brandingtext3">...The Open Source AI Solution for BPMN</span></h1>
+						<h2 class="imixs-brandingtext2">
+							<span style="float:left;">Project Documentation</span>
+							<!-- DuckDuck go -->
+							<span style="float:right;">
+								<iframe src="https://duckduckgo.com/search.html?width=200&ko=-2&kn=1&site=www.imixs.org&prefill=Search imixs.org" 
+						    			style="transform: scale(0.8);overflow:hidden;margin:0;padding:0;width:258px;height:40px;" frameborder="0"></iframe>
+						    </span>
+					    </h2>
+					</div>
+				</div>
+   				
+   				
+   			</div>
+   		</div>
+   		<!-- END header -->
+   		
+   
+  	 	<!-- content -->
+		<div class="row">
+		<div class="content">
+		  <div class="col-10 left-2">
+		      <div id="contentBox">
+		        $bodyContent
+		      </div>
+		   </div>
+		   
+		   <div class="col-2 right-10" id="navcolumn">
+		    
+		       #publishDate( "navigation-top" $decoration.publishDate $decoration.version )
+		       #mainMenu( $decoration.body.menus )
+		       #poweredByLogo( $decoration.poweredBy )
+		       #publishDate( "navigation-bottom" $decoration.publishDate $decoration.version )
+		    
+		    </div>
+		   
+   
+		 
+		
+		</div><!-- END row -->
+		</div>
+	</div>
+    <!-- END container -->
+
+	<div id="footer">
+		<div id="footer2">
+			<div class="sitemap">
+				Sitemap: 
+				<a href="/doc/index.html">Quick-Start</a> | 
+				<a href="/doc/modelling/index.html">Modelling</a> | 
+				<a href="/doc/core/index.html">Core API</a> | 
+				<a href="/doc/restapi/index.html">REST API</a> | 
+				<a href="/doc/engine/index.html">Workflow-Engine</a> | 
+				<a href="/doc/webtools/index.html">Web Tools</a> | 
+				<a href="/doc/javascript/index.html">JavaScript</a> | 
+			</div>
+			<div style="clear:both;">
+		&#169; 2006-2026 Imixs Software Solutions GmbH | <a
+				href="mailto:info@imixs.com">Contact</a> | <a
+				href="http://www.imixs.com/?page_id=56">Impressum</a>
+				<br />
+						    #publishDate( "right" $decoration.publishDate $decoration.version )    
+			#publishDate( "left" $decoration.publishDate $decoration.version )  
+			</div>
+		</div>
+	</div>
+	<!-- END footer -->
+	
+	<!-- Matomo -->
+	<script type="text/javascript">
+	  var _paq = _paq || [];
+	  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+	  _paq.push(['trackPageView']);
+	  _paq.push(['enableLinkTracking']);
+	  (function() {
+	    var u="//stats.imixs.com/";
+	    _paq.push(['setTrackerUrl', u+'piwik.php']);
+	    _paq.push(['setSiteId', '1']);
+	    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+	    g.type='text/javascript'; g.async=true; g.defer=true; g.src=u+'piwik.js'; s.parentNode.insertBefore(g,s);
+	  })();
+	</script>
+	<!-- End Matomo Code -->
+
   </body>
 </html>

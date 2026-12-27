@@ -306,6 +306,74 @@ code span {
 	position: absolute;top: 5px;right: 36px;z-index: 3;
 }
 
+/* Documentation switcher: small icon next to the home link, opens a list
+   of the Imixs documentations on mouse-over (or on tap/focus on touch devices) */
+#imixs-servicenav .doc-switcher {
+	position: relative;
+	display: inline-block;
+	margin-left: 4px;
+	cursor: pointer;
+	outline: none;
+}
+
+#imixs-servicenav .doc-switcher .typcn {
+	font-size: 16px;
+	color: #524100;
+}
+
+#imixs-servicenav .doc-switcher-menu {
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: -10px;
+	margin: 10px 0 0 0;
+	padding: 4px 0;
+	min-width: 200px;
+	z-index: 10;
+	background: #fff;
+	border: 1px solid #FCB802;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* invisible bridge over the gap between icon and menu, so the menu does not close on the way */
+#imixs-servicenav .doc-switcher-menu::before {
+	content: "";
+	position: absolute;
+	top: -11px;
+	left: 0;
+	right: 0;
+	height: 11px;
+}
+
+#imixs-servicenav .doc-switcher:hover .doc-switcher-menu,
+#imixs-servicenav .doc-switcher:focus-within .doc-switcher-menu {
+	display: block;
+}
+
+#imixs-servicenav .doc-switcher-menu li {
+	display: block;
+	margin: 0;
+	padding: 0;
+	font-weight: normal;
+	white-space: nowrap;
+	line-height: 1.4em;
+}
+
+#imixs-servicenav .doc-switcher-menu a {
+	display: block;
+	padding: 6px 14px;
+	color: #524100;
+}
+
+#imixs-servicenav .doc-switcher-menu a:hover {
+	background: #FCB802;
+	text-decoration: none;
+}
+
+#imixs-servicenav .doc-switcher-menu li.current a {
+	font-weight: bold;
+}
+
 /* #80887b */
 #imixs-header {
 	float: left;

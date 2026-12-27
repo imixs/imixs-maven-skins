@@ -9,6 +9,7 @@
 	<modules>
 		<module>imixs-maven-skin-core</module>
 		<module>imixs-maven-skin-office</module>
+		<module>imixs-maven-skin-ai</module>
 		<module>imixs-maven-skin-openbpmn</module>
 		<module>imixs-maven-skin-dynamixsai</module>
 	</modules>
