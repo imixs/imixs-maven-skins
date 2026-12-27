@@ -340,13 +340,13 @@
 					
 					<div class="github-bar" >
 					
-						<a class="github-button" href="https://github.com/imixs/imixs-workflow" data-size="large" data-show-count="true" aria-label="Star imixs/imixs-workflow on GitHub"></a>
+						<a class="github-button" href="https://github.com/imixs/imixs-ai" data-size="large" data-show-count="true" aria-label="Star imixs/imixs-ai on GitHub"></a>
 	
 						<a class="github-button" href="https://github.com/imixs/imixs-workflow/discussions"
 	 						data-color-scheme="no-preference: light;"
 	  						data-icon="octicon-comment-discussion" data-size="large" aria-label="Discuss imixs/imixs-workflow on GitHub">Discuss</a>
 	  						
-						<a class="github-button" href="https://github.com/imixs/imixs-workflow/issues" data-icon="octicon-issue-opened" data-size="large" data-show-count="true" aria-label="Issue imixs/imixs-workflow on GitHub">Issue</a>
+						<a class="github-button" href="https://github.com/imixs/imixs-ai/issues" data-icon="octicon-issue-opened" data-size="large" data-show-count="true" aria-label="Issue imixs/imixs-workflow on GitHub">Issue</a>
 		
 					</div>
 				</div>

@@ -189,6 +189,22 @@ code span {
 	color: inherit;
 }
 
+/* inline code in the text: no background, no margin/padding - only a contrast color
+   (amber, matching the Imixs brand color and clearly different from the blue links).
+   Code blocks (pre > code) keep their highlight.js theme. */
+:not(pre) > code {
+	background: none;
+	color: #a26509;
+	font-weight: bold;
+	margin: 0;
+	padding: 0;
+}
+
+/* inline code inside a link keeps the link color */
+a > code {
+	color: inherit !important;
+}
+
 #container {
 	max-width: 100%;
 	padding: 0;
@@ -256,7 +272,7 @@ code span {
 }
 #footer2{
     text-align: right;
-	background-color: #fff;
+	background-color: transparent;
     color: #333;
     padding-right:2em;
     font-size:14px;
@@ -649,9 +665,12 @@ code span {
 	font-size: 14px;
 }
 
+/* screenshots (e.g. from the modeler): white frame and soft shadow, so they stand out
+   as 'cards' on the warm page background. rgba shadow blends with any background. */
 .screenshot {
 	padding: 3px;
-	box-shadow: 4px 8px 8px #ddd;
+	background-color: #fff;
+	box-shadow: 4px 8px 8px rgba(0, 0, 0, 0.12);
 	margin: 20px;
 }
 /* Responsive */
