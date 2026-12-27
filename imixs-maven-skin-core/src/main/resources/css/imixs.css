@@ -57,7 +57,7 @@ h5 {
 #navcolumn h5 {
 	font-size: 14px;
 	font-weight: bold;
-	color: #f2c40c;
+	color: #FCB802;
 	text-decoration: none;
 	font-style: normal;
 }
@@ -80,6 +80,24 @@ h5 {
 	list-style-position: outside;
 	line-height: 1.2em;
 	font-size: 14px;
+	/* transparent borders reserve the space, so the hover effect does not shift the layout */
+	border-top: 1px solid transparent;
+	border-bottom: 1px solid transparent;
+}
+
+/* mouse-over: border top and bottom for leaf and collapsed entries */
+#navcolumn li.none:hover,
+#navcolumn li.collapsed:hover {
+	border-top: 1px solid #FCB802;
+	border-bottom: 1px solid #FCB802;
+}
+
+/* the innermost expanded entry (the direct parent menu of the current level) is always
+   marked with a border top and bottom - outer expanded levels are not marked.
+   Separate rule: browsers without :has() support would otherwise drop the hover rule too */
+#navcolumn li.expanded:not(:has(li.expanded)) {
+	border-top: 1px solid #FCB802;
+	border-bottom: 1px solid #FCB802;
 }
 
 #navcolumn li a {

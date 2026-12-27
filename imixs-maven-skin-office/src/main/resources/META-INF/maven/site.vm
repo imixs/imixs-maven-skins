@@ -293,185 +293,151 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
     <title>$title</title>
-    
-    <link rel="stylesheet" href="$relativePath/css/base.css" type="text/css" />
-    <link rel="stylesheet" href="$relativePath/css/font/open_sans.css" type="text/css" />
-    <link rel="stylesheet" href="$relativePath/css/maven.css" type="text/css" />
-    <link rel="stylesheet" href="$relativePath/css/print.css" type="text/css" media="print" />
+    <style type="text/css" media="all">
+		@import url("$relativePath/css/imixs-basic.css");
+		@import url("$relativePath/css/imixs-layout.css");
+		@import url("$relativePath/css/imixs.css");
+		@import url("$relativePath/css/font/open_sans.css");
+		@import url("$relativePath/css/font/typicons.min.css");
+    @import url("$relativePath/highlight/androidstudio.min.css");
+    </style>
+    <script src="${relativePath}/highlight/highlight.min.js"></script>
+    <script src="${relativePath}/highlight/languages/bash.min.js"></script>
+    <script src="${relativePath}/highlight/languages/css.min.js"></script>
+    <script src="${relativePath}/highlight/languages/javascript.min.js"></script>
+    <script src="${relativePath}/highlight/languages/java.min.js"></script>
+    <script src="${relativePath}/highlight/languages/json.min.js"></script>
+    <script src="${relativePath}/highlight/languages/xml.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <link rel="stylesheet" href="${relativePath}/css/print.css" type="text/css" media="print" />
     #foreach( $author in $authors )
       <meta name="author" content="$author" />
     #end
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
     <meta http-equiv="Content-Type" content="text/html; charset=${outputEncoding}" />
-	  <link rel="icon" href="$relativePath/favicon.png" type="image/png" />
+    <link rel="icon" href="$relativePath/favicon.png" type="image/png" />
     <!-- github integration -->
-	<script async defer src="https://buttons.github.io/buttons.js"></script>
-  <!-- Matomo -->
-  <script>
-    var _paq = window._paq = window._paq || [];
-    _paq.push(['trackPageView']);
-    _paq.push(['enableLinkTracking']);
-    (function() {
-      var u="//stats.imixs.com/";
-      _paq.push(['setTrackerUrl', u+'matomo.php']);
-      _paq.push(['setSiteId', '7']);
-      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-      g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
-    })();
-  </script>
-  <!-- End Matomo Code -->  
+	  <script async defer src="https://buttons.github.io/buttons.js"></script>
   </head>
   <body>
+   
+  	<div id="container">
+		<div id="header">
+			<div class="row">
 
-	<header>
-		<nav>
-			<div class="nav-title" >
-				<a href="$relativePath/index.html"> 
-					<span
-					class="self-center text-xl font-semibold whitespace-nowrap dark:text-white"
-					style="color: #fff;">Imixs-Office-Workflow</span>
-				</a>
-			</div>
-			
-
-			
-			<div class="nav-menu" >
-			
-				<ul hidden>
-					<li><a href="$relativePath/index.html" aria-current="page">Home</a></li>
-					<li><a href="$relativePath/overview.html">Documentation</a></li>
-					<li><a href="$relativePath/quickstart.html" >Quick-Start</a></li>
-					<li><a href="https://github.com/imixs/imixs-workflow/discussions">Discussion</a></li>										
-				</ul>
-			</div>
-			
-			<div class="nav-github">
-				<a class="github-button"
-					href="https://github.com/imixs/imixs-office-workflow"
-					data-size="large" data-icon="octicon-star" data-show-count="true"
-					aria-label="Star imixs/imixs-office-workflow on GitHub">Star</a>
-				<a class="github-button"
-					href="https://github.com/imixs/imixs-office-workflow"
-					data-size="large"
-					aria-label="Follow @imixs-office-workflow on GitHub">View on
-					GitHub</a>
-				<!--  Menu - see: https://polypane.app/blog/the-perfect-responsive-menu/  -->
-				<button class="menu-button" aria-expanded="false" aria-controls="menu" title="open main menu">
-                    <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path></svg>
-				</button>
-			</div>
-			
-		</nav>
-		
-		<script>
-			// display the menu if the menu button is clicked 
-			const toggleMenu = document.querySelector('.nav-github button');
-			const menu = document.querySelector('.nav-menu ul');
+				<div id="imixs-servicenav">
+					<ul>
+						<li style="font-weight: bold;"><a href="http://www.imixs.org"><span
+								class="typcn typcn-home-outline"></span><span class="nav-label">Imixs Office</span></a></li>
+						<li><a href="/doc/index.html"><span
+								class="typcn typcn-mortar-board"></span><span class="nav-label">Documentation</span></a></li>
+						<li><a href="https://www.imixs.org/sub_community.html"><span class="typcn typcn-group"></span><span class="nav-label">Community</span></a></li>
+						<li><a href="http://blog.imixs.org" target="_blank"><span
+								class="typcn typcn-rss"></span><span class="nav-label">News</span></a></li>
+						<li><a href="http://www.imixs.com" target="_blank"><span
+								class="typcn typcn-mail"></span><span class="nav-label">Support</span></a></li>
+					</ul>
+					
+					<div class="github-bar" >
+					
+						<a class="github-button" href="https://github.com/imixs/imixs-workflow" data-size="large" data-show-count="true" aria-label="Star imixs/imixs-workflow on GitHub"></a>
 	
-			toggleMenu.addEventListener('click', function () {
-			  const open = JSON.parse(toggleMenu.getAttribute('aria-expanded'));
-			  toggleMenu.setAttribute('aria-expanded', !open);
-			  menu.hidden = !menu.hidden;
+						<a class="github-button" href="https://github.com/imixs/imixs-workflow/discussions"
+	 						data-color-scheme="no-preference: light;"
+	  						data-icon="octicon-comment-discussion" data-size="large" aria-label="Discuss imixs/imixs-workflow on GitHub">Discuss</a>
+	  						
+						<a class="github-button" href="https://github.com/imixs/imixs-workflow/issues" data-icon="octicon-issue-opened" data-size="large" data-show-count="true" aria-label="Issue imixs/imixs-workflow on GitHub">Issue</a>
+		
+					</div>
+				</div>
+
+   				
+   				<div id="imixs-header">
+					<div id="imixs-logo"></div>
+					<div id="imixs-branding">
+						<h1 class="imixs-brandingtext1">Imixs Office Workflow <span class="imixs-brandingtext3">...The Open Source Workflow Solution For Your Business</span></h1>
+						<h2 class="imixs-brandingtext2">
+							<span style="float:left;">Project Documentation</span>
+							<!-- DuckDuck go -->
+							<span style="float:right;">
+								<iframe src="https://duckduckgo.com/search.html?width=200&ko=-2&kn=1&site=www.imixs.org&prefill=Search imixs.org" 
+						    			style="transform: scale(0.8);overflow:hidden;margin:0;padding:0;width:258px;height:40px;" frameborder="0"></iframe>
+						    </span>
+					    </h2>
+					</div>
+				</div>
+   				
+   				
+   			</div>
+   		</div>
+   		<!-- END header -->
+   		
+   
+  	 	<!-- content -->
+		<div class="row">
+		<div class="content">
+		  <div class="col-10 left-2">
+		      <div id="contentBox">
+		        $bodyContent
+		      </div>
+		   </div>
+		   
+		   <div class="col-2 right-10" id="navcolumn">
+		    
+		       #publishDate( "navigation-top" $decoration.publishDate $decoration.version )
+		       #mainMenu( $decoration.body.menus )
+		       #poweredByLogo( $decoration.poweredBy )
+		       #publishDate( "navigation-bottom" $decoration.publishDate $decoration.version )
+		    
+		    </div>
+		   
+   
+		 
+		
+		</div><!-- END row -->
+		</div>
+	</div>
+    <!-- END container -->
+
+	<div id="footer">
+		<div id="footer2">
+			<div class="sitemap">
+				Sitemap: 
+				<a href="/doc/index.html">Quick-Start</a> | 
+				<a href="/doc/modelling/index.html">Modelling</a> | 
+				<a href="/doc/core/index.html">Core API</a> | 
+				<a href="/doc/restapi/index.html">REST API</a> | 
+				<a href="/doc/engine/index.html">Workflow-Engine</a> | 
+				<a href="/doc/webtools/index.html">Web Tools</a> | 
+				<a href="/doc/javascript/index.html">JavaScript</a> | 
+			</div>
+			<div style="clear:both;">
+		&#169; 2006-2026 Imixs Software Solutions GmbH | <a
+				href="mailto:info@imixs.com">Contact</a> | <a
+				href="http://www.imixs.com/?page_id=56">Impressum</a>
+				<br />
+						    #publishDate( "right" $decoration.publishDate $decoration.version )    
+			#publishDate( "left" $decoration.publishDate $decoration.version )  
+			</div>
+		</div>
+	</div>
+	<!-- END footer -->
 	
-			  if (!menu.hidden) {
-			    menu.querySelector('a').focus();
-			  }
-			});
-		
-		
-		</script>
-	</header>
+	<!-- Matomo -->
+	<script type="text/javascript">
+	  var _paq = _paq || [];
+	  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+	  _paq.push(['trackPageView']);
+	  _paq.push(['enableLinkTracking']);
+	  (function() {
+	    var u="//stats.imixs.com/";
+	    _paq.push(['setTrackerUrl', u+'piwik.php']);
+	    _paq.push(['setSiteId', '1']);
+	    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+	    g.type='text/javascript'; g.async=true; g.defer=true; g.src=u+'piwik.js'; s.parentNode.insertBefore(g,s);
+	  })();
+	</script>
+	<!-- End Matomo Code -->
 
-    
-    <!-- Maven Content block -->
-	<section class="content" style="padding-top: 112px;">
-		<div style="grid-column-start: span 2;">
-            <div class="col-nav">
-            	<div>
-		       		#publishDate( "navigation-top" $decoration.publishDate $decoration.version )
-		       		#mainMenu( $decoration.body.menus )
-		       		#poweredByLogo( $decoration.poweredBy )
-		       		#publishDate( "navigation-bottom" $decoration.publishDate $decoration.version )
-		        </div>
-             </div>
-        </div>  
-        <div class="maven-content" style="grid-column-start: span 10;">
-	    	$bodyContent
-        </div>
-      </div>
-    </section>
-    <!-- End Maven Content block -->
-
-                
-	<!-- footer -->
-	<footer>
-
-		<hr class="">
-		<section class="content">
-
-			<div style="grid-column-start: span 3;">
-				<h3>Company</h3>
-				<ul class="text-gray-500 dark:text-gray-400">
-					<li class="mb-4"><a href="https://www.imixs.com"
-						class=" hover:underline">Imixs Software Solutions GmbH</a></li>
-					<li class="mb-4"><a href="https://www.office-workflow.de"
-						class="hover:underline">Imixs-Office-Workflow</a></li>
-					<li class="mb-4"><a href="https://www.imixs.com/contact/"
-						class="hover:underline">Contact</a></li>
-
-				</ul>
-			</div>
-			<div style="grid-column-start: span 3;">
-				<h3>Help
-					center</h3>
-				<ul class="text-gray-500 dark:text-gray-400">
-					<li class="mb-4"><a href="./index.html"
-						class="hover:underline">Documentation</a></li>
-					<li class="mb-4"><a
-						href="https://github.com/imixs/imixs-workflow/discussions"
-						class="hover:underline">Discussion</a></li>
-					<li class="mb-4"><a
-						href="https://github.com/imixs/imixs-office-workflow/releases"
-						class="hover:underline">Releases</a></li>
-
-				</ul>
-
-			</div>
-			<div style="grid-column-start: span 3;">
-
-				<h3>Subprojects</h3>
-				<ul class="text-gray-500 dark:text-gray-400">
-					<li class="mb-4"><a
-						href="https://github.com/imixs/imixs-bpmn/"
-						class="hover:underline">Imixs-BPMN</a></li>
-
-					<li class="mb-4"><a
-						href="https://github.com/imixs/imixs-archive"
-						class="hover:underline">Imixs-Archive</a></li>
-					<li class="mb-4"><a
-						href="https://github.com/imixs/imixs-adapters"
-						class="hover:underline">Imixs-Adapters</a></li>
-					<li class="mb-4"><a href="https://github.com/imixs/imixs-ml"
-						class="hover:underline">Imixs-ML</a></li>
-				</ul>
-			</div>
-			<div style="grid-column-start: span 3;">
-				<h3>Legal</h3>
-				<ul class="text-gray-500 dark:text-gray-400">
-
-					<li class="mb-4"><a
-						href="https://github.com/imixs/imixs-office-workflow/blob/master/LICENSE"
-						class="hover:underline">Licensing</a></li>
-					<li class="mb-4"><a
-						href="https://www.imixs.com/about/datenschutz/"
-						class="hover:underline">Privacy Policy</a></li>
-					<li class="mb-4"><a
-						href="https://www.imixs.com/about/impressum/"
-						class="hover:underline">Terms</a></li>
-				</ul>
-			</div>
-
-		</section>
-	</footer>
-</body>
+  </body>
 </html>
